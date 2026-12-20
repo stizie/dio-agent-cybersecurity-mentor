@@ -1,3 +1,4 @@
+"""Login simples para estudo local."""
 import sqlite3
 
 BANCO = "banco_de_dados.db"
@@ -7,11 +8,15 @@ def preparar_banco_lab():
     conexao = sqlite3.connect(BANCO)
     try:
         conexao.execute(
+            "CREATE TABLE IF NOT EXISTS usuarios ("
+            "id INTEGER PRIMARY KEY, username TEXT, password TEXT)"
         )
         existe = conexao.execute(
+            "SELECT 1 FROM usuarios WHERE username = 'admin'"
         ).fetchone()
         if not existe:
             conexao.execute(
+                "INSERT INTO usuarios (username, password) VALUES ('admin', 'senha123')"
             )
         conexao.commit()
     finally:
