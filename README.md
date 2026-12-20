@@ -63,7 +63,7 @@ dio-agent-cybersecurity-mentor/
 2. **Clone este repositório:**
 
 ```bash
-git clone [https://github.com/stizie/dio-agent-cybersecurity-mentor.git](https://github.com/stizie/dio-agent-cybersecurity-mentor.git)
+git clone https://github.com/stizie/dio-agent-cybersecurity-mentor.git
 cd dio-agent-cybersecurity-mentor
 ```
 
