@@ -12,6 +12,7 @@ Um chat genérico costuma responder direto com comandos ou trechos de código pr
 - **Coletar contexto antes de sugerir comandos** (exposição, tecnologia, dados envolvidos e controles existentes).
 - **Avaliar riscos com critério** (impacto, probabilidade, severidade e pilar da tríade CID afetado).
 - **Orientar correção e validação**, evitando entregar apenas a resposta pronta.
+- **Decisão de design:** a skill explica a exploração em termos conceituais e conduz o estudante a escrever a correção, em vez de listar entradas de ataque ou entregar o código pronto. Isso segue a regra do desafio de não dar respostas prontas.
 
 ## Arquivos Criados e Alterados
 
