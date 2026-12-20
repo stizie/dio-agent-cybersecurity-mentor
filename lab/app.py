@@ -1,52 +1,43 @@
-import hashlib
-import hmac
-import os
 import sqlite3
 
-ITERACOES_PBKDF2 = 600_000
-TAMANHO_SALT = 16
-TAMANHO_HASH = 32
+BANCO = "banco_de_dados.db"
 
 
-def hash_senha(senha, salt=None):
-    """Gera o hash PBKDF2-HMAC-SHA256 de uma senha (usar no cadastro/migração)."""
-    if salt is None:
-        salt = os.urandom(TAMANHO_SALT)
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", senha.encode("utf-8"), salt, ITERACOES_PBKDF2, dklen=TAMANHO_HASH
-    )
-    return f"pbkdf2_sha256${ITERACOES_PBKDF2}${salt.hex()}${digest.hex()}"
-
-
-def verificar_senha(senha, armazenada):
-    """Compara a senha em texto claro com o hash salvo, em tempo constante."""
+def preparar_banco_lab():
+    conexao = sqlite3.connect(BANCO)
     try:
-        algoritmo, iteracoes, salt_hex, digest_hex = armazenada.split("$")
-        if algoritmo != "pbkdf2_sha256":
-            return False
-        salt = bytes.fromhex(salt_hex)
-        esperado = bytes.fromhex(digest_hex)
-        calculado = hashlib.pbkdf2_hmac(
-            "sha256", senha.encode("utf-8"), salt, int(iteracoes), dklen=len(esperado)
+        conexao.execute(
         )
-        return hmac.compare_digest(calculado, esperado)
-    except (ValueError, AttributeError, TypeError):
-        return False
+        existe = conexao.execute(
+        ).fetchone()
+        if not existe:
+            conexao.execute(
+            )
+        conexao.commit()
+    finally:
+        conexao.close()
 
 
 def fazer_login(usuario, senha):
-    if not isinstance(usuario, str) or not isinstance(senha, str):
-        return "Acesso Negado."
-
-    conexao = sqlite3.connect("banco_de_dados.db")
+    conexao = sqlite3.connect(BANCO)
     try:
         cursor = conexao.cursor()
-        # Parâmetros bindados: a entrada do usuário nunca vira parte do SQL.
-        cursor.execute("SELECT password FROM usuarios WHERE username = ?", (usuario,))
+        consulta = (
+            "SELECT * FROM usuarios WHERE username = '" + usuario
+            + "' AND password = '" + senha + "'"
+        )
+        cursor.execute(consulta)
         resultado = cursor.fetchone()
     finally:
         conexao.close()
 
-    if resultado and verificar_senha(senha, resultado[0]):
+    if resultado:
         return "Acesso Permitido!"
     return "Acesso Negado."
+
+
+if __name__ == "__main__":
+    preparar_banco_lab()
+    usuario = input("Usuário: ")
+    senha = input("Senha: ")
+    print(fazer_login(usuario, senha))
