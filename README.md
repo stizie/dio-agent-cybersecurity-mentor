@@ -78,6 +78,16 @@ Os arquivos em `lab/` existem apenas para estudo local e validação da skill:
 - **Código corrigido (`lab/app_securizado.py`):** substituição por consulta parametrizada para reavaliar se a falha foi mitigada.
 - **Infraestrutura (cenário simulado):** pedido de orientação para um servidor Ubuntu de laboratório exposto na internet, verificando se o agente pergunta o contexto antes de sugerir comandos.
 
+## Evidências
+
+**1. Classificação de risco no formato padronizado (SQL Injection, CWE-89, T1190):**
+
+![Bloco fixo](docs/img/03-bloco-fixo.jpeg)
+
+**2. Validação da mitigação (`lab/app_securizado.py`):**
+
+![Validação](docs/img/04-validacao.png)
+
 ## Melhoria Adotada
 
 Padronização da saída da análise: toda análise de vulnerabilidade termina no mesmo bloco (escopo, contexto, vulnerabilidade, impacto, probabilidade, severidade, pilar da tríade CID, referências, correção e validação), o que permite comparar casos diferentes. A skill foi testada em dois cenários: código (SQL Injection em `lab/app.py`) e infraestrutura (servidor Ubuntu exposto). Além disso, os scripts de laboratório ficam separados em `lab/`, e o `.gitignore` cobre bancos locais (`*.db`) e variáveis de ambiente (`.env`).
