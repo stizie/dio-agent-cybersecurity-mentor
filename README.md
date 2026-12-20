@@ -4,6 +4,8 @@ O objetivo deste projeto é transformar o agente em um mentor de cibersegurança
 
 Nenhum modelo de IA foi retreinado — todo o comportamento novo vem da estrutura de arquivos lida pelo harness (`AGENTS.md`, base de conhecimento e skill).
 
+Em segurança, a resposta certa depende do contexto (exposição, dados, controles existentes), e uma resposta direta pode levar a um comando ou a uma correção inadequada. Por isso o agente foi orientado a perguntar antes de agir.
+
 ## Objetivo da Especialização
 
 Um chat genérico costuma responder direto com comandos ou trechos de código prontos. Nesta evolução, o agente foi instruído a atuar como um profissional de segurança:
@@ -41,7 +43,8 @@ dio-agent-cybersecurity-mentor/
 │       └── security-basics.md
 ├── docs/
 │   ├── glossary.md
-│   └── youcom-mcp.md
+│   ├── youcom-mcp.md
+│   └── img/
 ├── lab/
 │   ├── app.py
 │   └── app_securizado.py
@@ -70,7 +73,7 @@ cd dio-agent-cybersecurity-mentor
 ```
 > Nota: ao comentar o `CREATE TABLE`, o agente leu uma versão antiga do arquivo. Na mesma conversa ele reconheceu o erro, e o arquivo atual (`lab/app.py`) cria a tabela e o usuário de teste.
 
-3. **Inicie o harness na raiz da pasta do projeto** (onde está o arquivo `AGENTS.md`). Se o terminal for aberto em outro diretório, o agente não carrega as regras nem a nova skill. Por exemplo, no terminal aberto na pasta do projeto, rode hermes e peça: Analisa o lab/app.py. É meu código, de laboratório, roda só local.
+3. **Inicie o harness na raiz da pasta do projeto** (onde está o arquivo `AGENTS.md`). Se o terminal for aberto em outro diretório, o agente não carrega as regras nem a nova skill. Por exemplo, no terminal aberto na pasta do projeto, rode `hermes` e peça: `Analisa o lab/app.py. É meu código, de laboratório, roda só local.`
 
 ## Cenários de Teste (Laboratório)
 
