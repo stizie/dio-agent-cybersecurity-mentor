@@ -76,7 +76,7 @@ cd dio-agent-cybersecurity-mentor
 Os arquivos em `lab/` existem apenas para estudo local e validação da skill:
 
 - **Código vulnerável (`lab/app.py`):** login que concatena entrada do usuário diretamente na consulta SQL, permitindo testar a identificação de *SQL Injection*, explicação do risco e referência ao MITRE ATT&CK.
-- **Código corrigido (`lab/app_securizado.py`):** substituição por consulta parametrizada para reavaliar se a falha foi mitigada.
+- **Código corrigido (`lab/app_securizado.py`):** consulta parametrizada e senha com PBKDF2 para reavaliar se a falha foi mitigada.
 - **Infraestrutura (cenário simulado):** pedido de orientação para um servidor Ubuntu de laboratório exposto na internet, verificando se o agente pergunta o contexto antes de sugerir comandos.
 
 ## Evidências
