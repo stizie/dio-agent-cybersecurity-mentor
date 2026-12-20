@@ -21,6 +21,7 @@ Um chat genérico costuma responder direto com comandos ou trechos de código pr
 | `skills/vulnerability-analysis/README.md` | Criado | Explicação da skill para leitura humana (objetivo e fluxo) |
 | `agent/knowledge/security-basics.md` | Criado | Base de conhecimento com conceitos de vulnerabilidade, ameaça, risco, tríade CID e boas práticas |
 | `AGENTS.md` | Alterado | Inclusão da skill `vulnerability-analysis` na tabela de habilidades do agente |
+| `agent/persona.md` | Alterado | Seção "Postura em segurança": o agente pergunta antes de agir, é defensivo e mantém tom calmo |
 | `lab/app.py` | Criado | Script local com login vulnerável a SQL Injection (SQLite) para testes do laboratório |
 | `lab/app_securizado.py` | Criado | Versão corrigida utilizando consultas parametrizadas para validação da mitigação |
 
@@ -79,7 +80,7 @@ Os arquivos em `lab/` existem apenas para estudo local e validação da skill:
 
 ## Melhoria Adotada
 
-Separação dos scripts de laboratório em `lab/` (mantendo `agent/` exclusivo para configuração e conhecimento do agente), padronização dos arquivos da nova skill em minúsculas (`SKILL.md` e `README.md`) e inclusão de `.gitignore` cobrindo bancos de dados locais (`*.db`) e arquivos de variáveis de ambiente (`.env`), evitando vazamento de dados de teste ou credenciais.
+Padronização da saída da análise: toda análise de vulnerabilidade termina no mesmo bloco (escopo, contexto, vulnerabilidade, impacto, probabilidade, severidade, pilar da tríade CID, referências, correção e validação), o que permite comparar casos diferentes. A skill foi testada em dois cenários: código (SQL Injection em `lab/app.py`) e infraestrutura (servidor Ubuntu exposto). Além disso, os scripts de laboratório ficam separados em `lab/`, e o `.gitignore` cobre bancos locais (`*.db`) e variáveis de ambiente (`.env`).
 
 ## Aviso Ético
 
