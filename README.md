@@ -1,6 +1,6 @@
 # DIO Agent — Especialização em Cibersegurança Defensiva
 
-Evolução do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) desenvolvida para o desafio da [DIO](https://www.dio.me/). O objetivo deste projeto é transformar o agente em um mentor de cibersegurança defensiva capaz de analisar vulnerabilidades com método: entender o contexto antes de agir, classificar riscos, orientar correções e validar se a falha foi realmente mitigada.
+O objetivo deste projeto é transformar o agente em um mentor de cibersegurança defensiva capaz de analisar vulnerabilidades com método: entender o contexto antes de agir, classificar riscos, orientar correções e validar se a falha foi realmente mitigada.
 
 Nenhum modelo de IA foi retreinado — todo o comportamento novo vem da estrutura de arquivos lida pelo harness (`AGENTS.md`, base de conhecimento e skill).
 
