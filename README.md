@@ -80,13 +80,21 @@ Os arquivos em `lab/` existem apenas para estudo local e validação da skill:
 
 ## Evidências
 
-**1. Classificação de risco no formato padronizado (SQL Injection, CWE-89, T1190):**
+**1. Confirmação de escopo e pergunta de contexto antes de analisar (`lab/app.py`):**
+
+![Escopo e pergunta](docs/img/01-escopo.png)
+
+**2. Classificação de risco no formato padronizado (SQL Injection, CWE-89, T1190):**
 
 ![Bloco fixo](docs/img/03-bloco-fixo.jpeg)
 
-**2. Validação da mitigação (`lab/app_securizado.py`):**
+**3. Validação da mitigação (`lab/app_securizado.py`):**
 
 ![Validação](docs/img/04-validacao.png)
+
+**4. Perguntas de contexto antes de sugerir comandos (servidor Ubuntu):**
+
+![Ubuntu](docs/img/05-ubuntu.png)
 
 ## Melhoria Adotada
 
