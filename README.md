@@ -89,6 +89,9 @@ Os arquivos em `lab/` existem apenas para estudo local e validação da skill:
 
 ![Bloco fixo](docs/img/03-bloco-fixo.jpeg)
 
+> Nota: nesta resposta o agente leu uma versão antiga do arquivo ao comentar o `CREATE TABLE`. Na mesma conversa ele reconheceu o erro, e o `lab/app.py` atual cria a tabela e o usuário de teste.
+
+
 **3. Validação da mitigação (`lab/app_securizado.py`):**
 
 ![Validação](docs/img/04-validacao.png)
